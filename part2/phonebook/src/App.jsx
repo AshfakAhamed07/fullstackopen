@@ -117,8 +117,10 @@ const App = () => {
         })
         .catch((error) => {
           notifyError(
-            `Information of ${existingPerson.name} was already removed from the server`,
+            error.response?.data?.error ||
+              `Information of ${existingPerson.name} could not be updated`,
           );
+
           console.error("Error updating person:", error);
         });
 
