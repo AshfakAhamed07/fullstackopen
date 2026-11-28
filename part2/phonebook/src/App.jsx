@@ -139,7 +139,11 @@ const App = () => {
         setNewNumber("");
       })
       .catch((error) => {
-        notifyError(`Information of ${newNameObject.name} cannot be added`);
+        notifyError(
+          error.response?.data?.error ||
+            `Information of ${newNameObject.name} cannot be added`,
+        );
+
         console.error("Error adding person:", error);
       });
   };
