@@ -90,7 +90,7 @@ describe("total likes", () => {
   });
 });
 
-describe("most likes", () => {
+describe("blog statistics", () => {
   const Blogs = [
     {
       _id: "5a422a851b54a676234d17f7",
@@ -151,6 +151,32 @@ describe("most likes", () => {
 
   test("when list has no blogs, returns null", () => {
     const result = listHelper.favoriteBlog(emptyList);
-    assert.deepStrictEqual(result, null);
+    assert.strictEqual(result, null);
+  });
+
+  test("Most number of blogs", () => {
+    const result = listHelper.mostBlogs(Blogs);
+    assert.deepStrictEqual(result, {
+      author: "Robert C. Martin",
+      blogs: 3,
+    });
+  });
+
+  test("returns null when list is empty", () => {
+    const result = listHelper.mostBlogs(emptyList);
+    assert.strictEqual(result, null);
+  });
+
+  test("Author with most number of likes", () => {
+    const result = listHelper.mostLikes(Blogs);
+    assert.deepStrictEqual(result, {
+      author: "Edsger W. Dijkstra",
+      likes: 17,
+    });
+  });
+
+  test("returns null when list is empty", () => {
+    const result = listHelper.mostLikes(emptyList);
+    assert.strictEqual(result, null);
   });
 });
